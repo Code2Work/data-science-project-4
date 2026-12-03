@@ -209,7 +209,7 @@ def test_get_recent_customers():
        "kurulumu uzun süre önce yaptıysan setup.sql'i yeniden çalıştırıp tekrar dene.")
 
 
-# Q10: En çok sipariş verilen ürün (product_name, total_orders) — Desk Lamp, 5 sipariş / 5 adet
+# Q10: En çok sipariş verilen ürün (product_name, total_quantity_ordered) — Desk Lamp, 5 sipariş / 5 adet
 def test_get_most_ordered_product():
     same_rows(get_most_ordered_product(), [
         ('Desk Lamp', 5),
