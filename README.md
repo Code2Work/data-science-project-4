@@ -95,27 +95,27 @@ python tests/test_question.py
 
 ### Bölüm 2: WITH (CTE)
 
-3. Her müşterinin toplam harcamasını **WITH** kullanarak hesapla. (`full_name`, `total_spending` — harcamayı `price * quantity` ile hesapla)
+3. Her müşterinin toplam harcamasını **WITH** kullanarak hesapla. (`full_name`, `total_spending` — harcamayı `price * quantity` ile hesapla; siparişin durumuna bakmadan **tüm** siparişleri say)
 
 4. Sipariş ve ürün detaylarını birleştirerek toplam tutarı (`price * quantity`) **WITH** kullanarak hesapla. (`order_id`, `full_name`, `product_name`, `total_price`)
 
 ### Bölüm 3: CASE ve Subquery
 
-5. En pahalı ürünü almış kişinin **full_name** değerini döndür. (Tek sütun)
+5. En pahalı ürünü almış kişilerin **full_name** değerini döndür. (Tek sütun — bu ürünü birden fazla kişi almış olabilir)
 
-6. Sipariş durumunu Türkçeleştir: `'completed'` → `'Tamamlandı'`, `'cancelled'` → `'İptal Edildi'`. (`order_id`, `status`, `status_description`)
+6. Sipariş durumunu Türkçeleştir: `'completed'` → `'Tamamlandı'`, `'cancelled'` → `'İptal Edildi'`, diğer tüm durumlar → `'Diğer'`. (`order_id`, `status`, `status_description`)
 
 7. **Ortalama fiyatın üzerindeki** ürünleri bul. (`product_name`, `price`)
 
-8. Alışveriş sayısına göre müşteri kategorisi belirle: **>5** sipariş → `'Sadık Müşteri'`, **2–5** sipariş → `'Orta Seviye'`, diğer → `'Yeni Müşteri'`. (`full_name`, `customer_category`)
+8. Sipariş sayısına göre müşteri kategorisi belirle: **5'ten fazla** sipariş → `'Sadık Müşteri'`, **2–5** sipariş (2 ve 5 dahil) → `'Orta Seviye'`, diğer → `'Yeni Müşteri'`. Hiç siparişi olmayan müşteriler de listede olmalı. (`full_name`, `customer_category`)
 
-9. En son sipariş tarihi **son 30 gün içinde** olan müşterilerin isimlerini getir. (`full_name`)
+9. **Son 30 gün içinde** sipariş vermiş müşterilerin isimlerini getir. (`full_name` — her isim bir kez)
 
-10. En çok sipariş verilen ürünü bul. (`product_name`, `total_orders`)
+10. En çok sipariş verilen ürünü bul: ürün başına sipariş edilen toplam **adedi** (`quantity` toplamı) hesapla, en yükseğini getir. (`product_name`, `total_quantity_ordered` — tek satır)
 
 ### Bölüm 4: Fiyat Etiketleme
 
-11. Ürün fiyatlarına göre etiketle: **>1000** → `'Pahalı'`, **500–1000** → `'Orta'`, diğer → `'Ucuz'`. (`product_name`, `price`, `price_category`)
+11. Ürün fiyatlarına göre etiketle: **1000'den büyük** → `'Pahalı'`, **500–1000** (500 ve 1000 dahil) → `'Orta'`, diğer → `'Ucuz'`. (`product_name`, `price`, `price_category`)
 
 ---
 

@@ -12,30 +12,35 @@ def connect_db():
         password=password
     )
 
+# 1. Tamamlanmış siparişler VIEW'i
 def create_view_completed_orders():
     with connect_db() as conn:
         with conn.cursor() as cur:
             cur.execute("""""")
             conn.commit()
 
+# 2. Electronics ürünleri VIEW'i
 def create_view_electronics_products():
     with connect_db() as conn:
         with conn.cursor() as cur:
             cur.execute("""""")
             conn.commit()
 
+# 3. Müşteri başına toplam harcama (WITH)
 def total_spending_per_customer():
     with connect_db() as conn:
         with conn.cursor() as cur:
             cur.execute("""""")
             return cur.fetchall()
 
+# 4. Sipariş detayları ve toplam tutar (WITH)
 def order_details_with_total():
     with connect_db() as conn:
         with conn.cursor() as cur:
             cur.execute("""""")
             return cur.fetchall()
 
+# 5. En pahalı ürünü alan kişiler
 def get_customer_who_bought_most_expensive_product():
     conn = connect_db()
     cur = conn.cursor()
@@ -45,7 +50,7 @@ def get_customer_who_bought_most_expensive_product():
     conn.close()
     return result
 
-# 2. Sipariş durumlarına göre açıklama
+# 6. Sipariş durumlarına göre açıklama
 def get_order_status_descriptions():
     conn = connect_db()
     cur = conn.cursor()
@@ -55,7 +60,7 @@ def get_order_status_descriptions():
     conn.close()
     return result
 
-# 3. Ortalama fiyatın üstündeki ürünler
+# 7. Ortalama fiyatın üstündeki ürünler
 def get_products_above_average_price():
     conn = connect_db()
     cur = conn.cursor()
@@ -65,7 +70,7 @@ def get_products_above_average_price():
     conn.close()
     return result
 
-# 4. Müşteri kategorileri
+# 8. Müşteri kategorileri
 def get_customer_categories():
     conn = connect_db()
     cur = conn.cursor()
@@ -75,7 +80,7 @@ def get_customer_categories():
     conn.close()
     return result
 
-# 5. Son 30 gün içinde sipariş veren müşteriler
+# 9. Son 30 gün içinde sipariş veren müşteriler
 def get_recent_customers():
     conn = connect_db()
     cur = conn.cursor()
@@ -85,7 +90,7 @@ def get_recent_customers():
     conn.close()
     return result
 
-# 6. En çok sipariş verilen ürün
+# 10. En çok sipariş verilen ürün
 def get_most_ordered_product():
     conn = connect_db()
     cur = conn.cursor()
@@ -95,7 +100,7 @@ def get_most_ordered_product():
     conn.close()
     return result
 
-# 7. Ürün fiyatlarına göre etiketleme
+# 11. Ürün fiyatlarına göre etiketleme
 def get_product_price_categories():
     conn = connect_db()
     cur = conn.cursor()
